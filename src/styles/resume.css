@@ -1,0 +1,359 @@
+.resume-sheet {
+  --resume-accent: #3730a3;
+  --sheet-font-size: 10.2pt;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  font-size: var(--sheet-font-size);
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume-sheet.paper-a4 {
+  width: 210mm;
+  min-height: 297mm;
+}
+
+.resume-sheet.paper-letter {
+  width: 215.9mm;
+  min-height: 279.4mm;
+}
+
+.resume-sheet.scale-sm {
+  --sheet-font-size: 9.3pt;
+}
+
+.resume-sheet.scale-md {
+  --sheet-font-size: 10.2pt;
+}
+
+.resume-sheet.scale-lg {
+  --sheet-font-size: 11pt;
+}
+
+.resume-empty-state {
+  padding: 48px 36px;
+  text-align: center;
+  color: #475569;
+}
+
+.resume-empty-state h3 {
+  margin: 0 0 8px;
+  color: #0f172a;
+}
+
+.resume-section {
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  margin: 0 0 8px;
+  font-size: 1.02em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--resume-accent);
+  border-bottom: 1.5px solid var(--resume-accent);
+  padding-bottom: 3px;
+}
+
+.summary-text,
+.entry-desc {
+  margin: 0;
+  color: #334155;
+}
+
+.entry-block {
+  margin-bottom: 10px;
+  break-inside: avoid;
+}
+
+.entry-block:last-child {
+  margin-bottom: 0;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.entry-title {
+  margin: 0;
+  font-size: 1.04em;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.entry-subtitle {
+  font-size: 0.94em;
+  font-weight: 500;
+  color: #475569;
+}
+
+.entry-date {
+  font-size: 0.88em;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.entry-bullets {
+  margin: 4px 0 0;
+  padding-left: 17px;
+  color: #1e293b;
+}
+
+.entry-bullets li {
+  margin-bottom: 2px;
+}
+
+.inline-skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inline-skill-row {
+  color: #1e293b;
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.template-classic {
+  padding: 16mm 17mm;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.template-classic .single-header {
+  text-align: center;
+  border-bottom: 2px solid var(--resume-accent);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.template-classic .single-header h1 {
+  margin: 0;
+  font-size: 2.05em;
+  letter-spacing: 0.02em;
+}
+
+.template-classic .single-role {
+  margin: 3px 0 6px;
+  font-size: 1.08em;
+  color: var(--resume-accent);
+  font-weight: 600;
+}
+
+.template-classic .single-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.88em;
+  color: #334155;
+}
+
+.template-modern .modern-layout {
+  display: grid;
+  grid-template-columns: 33% 67%;
+  min-height: inherit;
+}
+
+.template-modern .modern-sidebar {
+  background: var(--resume-accent);
+  color: #ffffff;
+  padding: 15mm 11mm;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.template-modern .modern-identity h1 {
+  margin: 0;
+  font-size: 1.75em;
+  line-height: 1.15;
+}
+
+.template-modern .modern-title {
+  margin: 6px 0 0;
+  font-size: 0.98em;
+  opacity: 0.92;
+}
+
+.template-modern .modern-side-section h2 {
+  margin: 0 0 8px;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 3px;
+}
+
+.template-modern .modern-contact-list,
+.template-modern .modern-cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88em;
+}
+
+.template-modern .modern-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  word-break: break-word;
+}
+
+.template-modern .modern-contact-list .contact-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.template-modern .modern-cert-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.template-modern .modern-cert-list span {
+  opacity: 0.85;
+  font-size: 0.9em;
+}
+
+.template-modern .modern-skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.template-modern .modern-skill-group h3 {
+  margin: 0 0 4px;
+  font-size: 0.86em;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.template-modern .skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.template-modern .skill-pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.84em;
+}
+
+.template-modern .modern-main {
+  padding: 15mm 14mm;
+}
+
+.template-minimal {
+  padding: 16mm 16mm;
+}
+
+.template-minimal .minimal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #0f172a;
+}
+
+.template-minimal .minimal-header h1 {
+  margin: 0;
+  font-size: 2.1em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.template-minimal .minimal-role {
+  margin: 3px 0 0;
+  font-size: 1.05em;
+  font-weight: 600;
+  color: var(--resume-accent);
+}
+
+.template-minimal .minimal-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 0.86em;
+  color: #475569;
+}
+
+.template-minimal .minimal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.template-minimal .minimal-row {
+  display: grid;
+  grid-template-columns: 23% 77%;
+  gap: 12px;
+}
+
+.template-minimal .minimal-label {
+  font-size: 0.86em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--resume-accent);
+  padding-top: 2px;
+}
+
+.template-tech {
+  padding: 13mm 14mm;
+}
+
+.template-tech .single-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 4px solid var(--resume-accent);
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+.template-tech .single-header h1 {
+  margin: 0;
+  font-size: 1.9em;
+  letter-spacing: -0.015em;
+}
+
+.template-tech .single-role {
+  margin: 0;
+  font-size: 1.02em;
+  font-weight: 600;
+  color: var(--resume-accent);
+}
+
+.template-tech .single-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 3px;
+  font-size: 0.86em;
+  color: #334155;
+}
+
+.template-tech .single-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
