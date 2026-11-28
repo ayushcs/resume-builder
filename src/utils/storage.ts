@@ -37,6 +37,7 @@ export function normalizeResumeData(raw: unknown): ResumeData {
       linkedin: typeof personal.linkedin === 'string' ? personal.linkedin : '',
       github: typeof personal.github === 'string' ? personal.github : '',
       summary: typeof personal.summary === 'string' ? personal.summary : '',
+      photoUrl: typeof personal.photoUrl === 'string' ? personal.photoUrl : '',
     },
     experience: Array.isArray(candidate.experience)
       ? candidate.experience.map((item, idx) => ({
@@ -91,6 +92,9 @@ export function normalizeResumeData(raw: unknown): ResumeData {
           year: typeof item?.year === 'string' ? item.year : '',
         }))
       : [],
+    interests: Array.isArray(candidate.interests)
+      ? candidate.interests.filter((s): s is string => typeof s === 'string')
+      : [],
   };
 }
 
@@ -138,7 +142,8 @@ export function loadResumeSettings(
         parsed.template === 'classic' ||
         parsed.template === 'modern' ||
         parsed.template === 'minimal' ||
-        parsed.template === 'tech'
+        parsed.template === 'tech' ||
+        parsed.template === 'executive'
           ? parsed.template
           : DEFAULT_SETTINGS.template,
       accentColor:

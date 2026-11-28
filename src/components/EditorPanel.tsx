@@ -252,6 +252,41 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                 onChange={(e) => updatePersonal('summary', e.target.value)}
               />
             </div>
+
+            <div className="field">
+              <label htmlFor="photoUpload">
+                Profile Photo (optional — used in Executive Photo template)
+              </label>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <input
+                  id="photoUpload"
+                  type="file"
+                  accept="image/*"
+                  style={{ flex: 1 }}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                      if (typeof reader.result === 'string') {
+                        updatePersonal('photoUrl', reader.result);
+                      }
+                    };
+                    reader.readAsDataURL(file);
+                    e.target.value = '';
+                  }}
+                />
+                {data.personal.photoUrl && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => updatePersonal('photoUrl', '')}
+                  >
+                    Remove Photo
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         )}
 
@@ -835,6 +870,31 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                 </div>
               </div>
             ))}
+
+            <div className="item-card">
+              <div className="form-grid">
+                <div className="field">
+                  <label htmlFor="interestsInput">
+                    Interests (comma-separated)
+                  </label>
+                  <input
+                    id="interestsInput"
+                    type="text"
+                    placeholder="Sketching, Learning New Things, Open Source"
+                    value={data.interests.join(', ')}
+                    onChange={(e) =>
+                      updateList(
+                        'interests',
+                        e.target.value
+                          .split(',')
+                          .map((s) => s.trim())
+                          .filter(Boolean)
+                      )
+                    }
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </div>

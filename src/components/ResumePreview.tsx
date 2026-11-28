@@ -73,13 +73,30 @@ function getContactItems(personal: ResumeData['personal']) {
   return items;
 }
 
+function getInitials(name: string): string {
+  const parts = name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return 'CV';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 export const ResumePreview: React.FC<ResumePreviewProps> = ({
   data,
   settings,
   previewRef,
 }) => {
-  const { personal, experience, education, projects, skills, certifications } =
-    data;
+  const {
+    personal,
+    experience,
+    education,
+    projects,
+    skills,
+    certifications,
+    interests,
+  } = data;
   const contacts = getContactItems(personal);
 
   const hasAnyContent =
@@ -87,13 +104,15 @@ export const ResumePreview: React.FC<ResumePreviewProps> = ({
       personal.fullName.trim() ||
         personal.jobTitle.trim() ||
         personal.summary.trim() ||
+        personal.photoUrl.trim() ||
         contacts.length
     ) ||
     experience.length > 0 ||
     education.length > 0 ||
     projects.length > 0 ||
     skills.length > 0 ||
-    certifications.length > 0;
+    certifications.length > 0 ||
+    interests.length > 0;
 
   const sheetClasses = [
     'resume-sheet',
@@ -116,6 +135,185 @@ export const ResumePreview: React.FC<ResumePreviewProps> = ({
             <strong>Load Sample</strong> in the toolbar to preview with example
             content.
           </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (settings.template === 'executive') {
+    const flatSkills = skills.flatMap((group) => group.items);
+    return (
+      <div ref={previewRef} className={sheetClasses} style={sheetStyle}>
+        <header className="exec-header">
+          <div className="exec-intro">
+            <div className="exec-accent-tab" aria-hidden="true" />
+            <div className="exec-intro-text">
+              <h1>{personal.fullName || 'Your Name'}</h1>
+              {personal.jobTitle && (
+                <p className="exec-role">{personal.jobTitle}</p>
+              )}
+              {personal.summary && (
+                <p className="exec-summary">{personal.summary}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="exec-avatar-wrap">
+            {personal.photoUrl ? (
+              <img
+                src={personal.photoUrl}
+                alt={personal.fullName || 'Profile'}
+                className="exec-avatar"
+              />
+            ) : (
+              <div className="exec-avatar exec-avatar-fallback">
+                {getInitials(personal.fullName)}
+              </div>
+            )}
+          </div>
+
+          {contacts.length > 0 && (
+            <ul className="exec-contacts">
+              {contacts.map((c) => (
+                <li key={c.key}>
+                  <span>{c.label}</span>
+                  <span className="exec-contact-icon">{c.icon}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </header>
+
+        <div className="exec-divider" />
+
+        <div className="exec-columns">
+          <div className="exec-left">
+            {experience.length > 0 && (
+              <section className="exec-section">
+                <h2 className="exec-heading">Work Experience</h2>
+                {experience.map((exp) => (
+                  <article key={exp.id} className="exec-entry">
+                    <div className="exec-entry-marker" aria-hidden="true" />
+                    <div className="exec-entry-content">
+                      <h3 className="exec-entry-title">{exp.role || 'Role'}</h3>
+                      {exp.company && (
+                        <div className="exec-entry-company">{exp.company}</div>
+                      )}
+                      <div className="exec-meta-row">
+                        <span>
+                          {formatDateRange(exp.startDate, exp.endDate, exp.current)}
+                        </span>
+                        {exp.location && <span>{exp.location}</span>}
+                      </div>
+                      {exp.highlights.some((b) => b.trim()) && (
+                        <>
+                          <div className="exec-sub-label">Achievements/Tasks</div>
+                          <ul className="exec-bullets">
+                            {exp.highlights
+                              .filter((b) => b.trim())
+                              .map((bullet, idx) => (
+                                <li key={idx}>{bullet}</li>
+                              ))}
+                          </ul>
+                        </>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </section>
+            )}
+
+            {projects.length > 0 && (
+              <section className="exec-section">
+                <h2 className="exec-heading">Projects</h2>
+                {projects.map((proj) => (
+                  <article key={proj.id} className="exec-entry">
+                    <div className="exec-entry-marker" aria-hidden="true" />
+                    <div className="exec-entry-content">
+                      <h3 className="exec-entry-title">{proj.name || 'Project'}</h3>
+                      {proj.techStack && (
+                        <div className="exec-entry-company">{proj.techStack}</div>
+                      )}
+                      {proj.link && (
+                        <div className="exec-meta-row">
+                          <span>{proj.link}</span>
+                        </div>
+                      )}
+                      {proj.description && (
+                        <p className="entry-desc">{proj.description}</p>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </section>
+            )}
+          </div>
+
+          <aside className="exec-right">
+            {flatSkills.length > 0 && (
+              <section className="exec-section">
+                <h2 className="exec-heading">Skills</h2>
+                <div className="exec-skill-pills">
+                  {flatSkills.map((skill, idx) => (
+                    <span key={idx} className="exec-skill-pill">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {education.length > 0 && (
+              <section className="exec-section">
+                <h2 className="exec-heading">Education</h2>
+                {education.map((edu) => (
+                  <article key={edu.id} className="exec-edu-item">
+                    <h3 className="exec-entry-title">{edu.degree || 'Degree'}</h3>
+                    <div className="exec-entry-company">
+                      {[edu.institution, edu.location].filter(Boolean).join(', ')}
+                    </div>
+                    <div className="exec-meta-row">
+                      <span>{formatDateRange(edu.startDate, edu.endDate)}</span>
+                    </div>
+                    {edu.details && (
+                      <div className="exec-edu-details">{edu.details}</div>
+                    )}
+                  </article>
+                ))}
+              </section>
+            )}
+
+            {certifications.length > 0 && (
+              <section className="exec-section">
+                <h2 className="exec-heading">Achievements</h2>
+                <div className="exec-achievements">
+                  {certifications.map((cert) => (
+                    <div key={cert.id} className="exec-achievement-item">
+                      <strong>{cert.name}</strong>
+                      {(cert.issuer || cert.year) && (
+                        <span>
+                          {[cert.issuer, cert.year].filter(Boolean).join(' • ')}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {interests.length > 0 && (
+              <section className="exec-section">
+                <h2 className="exec-heading">Interests</h2>
+                <div className="exec-interest-tags">
+                  {interests.map((interest, idx) => (
+                    <span key={idx} className="exec-interest-tag">
+                      {interest}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
+          </aside>
         </div>
       </div>
     );

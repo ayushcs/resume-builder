@@ -61,7 +61,7 @@ describe('resume localStorage persistence', () => {
 
     saveResumeSettings(
       {
-        template: 'classic',
+        template: 'executive',
         accentColor: '#047857',
         paperSize: 'letter',
         fontScale: 'lg',
@@ -69,7 +69,7 @@ describe('resume localStorage persistence', () => {
       mem
     );
     expect(loadResumeSettings(mem)).toEqual({
-      template: 'classic',
+      template: 'executive',
       accentColor: '#047857',
       paperSize: 'letter',
       fontScale: 'lg',
@@ -106,12 +106,15 @@ describe('import and filename helpers', () => {
 
   it('normalizes partial data safely', () => {
     const normalized = normalizeResumeData({
-      personal: { fullName: 'Alex' },
+      personal: { fullName: 'Alex', photoUrl: 'data:image/png;base64,abc' },
       experience: [{ role: 'Dev', highlights: ['Shipped', 123] }],
+      interests: ['Sketching', 42],
     });
     expect(normalized.personal.fullName).toBe('Alex');
+    expect(normalized.personal.photoUrl).toBe('data:image/png;base64,abc');
     expect(normalized.personal.email).toBe('');
     expect(normalized.experience[0].highlights).toEqual(['Shipped']);
+    expect(normalized.interests).toEqual(['Sketching']);
   });
 
   it('slugifies filenames cleanly', () => {

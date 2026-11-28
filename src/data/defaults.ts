@@ -26,9 +26,15 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     name: 'Tech Compact',
     tagline: 'ATS-friendly dense layout for engineers & builders',
   },
+  {
+    id: 'executive',
+    name: 'Executive Photo',
+    tagline: 'Split header with avatar, skill pills & accent markers',
+  },
 ];
 
 export const ACCENT_COLORS: AccentColorOption[] = [
+  { name: 'Teal', value: '#2e8b8b' },
   { name: 'Indigo', value: '#3730a3' },
   { name: 'Slate', value: '#1e293b' },
   { name: 'Emerald', value: '#047857' },
@@ -55,12 +61,14 @@ export const EMPTY_RESUME: ResumeData = {
     linkedin: '',
     github: '',
     summary: '',
+    photoUrl: '',
   },
   experience: [],
   education: [],
   projects: [],
   skills: [],
   certifications: [],
+  interests: [],
 };
 
 export const SAMPLE_RESUME: ResumeData = {
@@ -75,6 +83,7 @@ export const SAMPLE_RESUME: ResumeData = {
     github: 'github.com/aaravmehta',
     summary:
       'Product-minded software engineer with 6+ years building resilient web applications, developer tools, and scalable cloud APIs. Experienced in leading frontend architecture, improving Core Web Vitals, and mentoring cross-functional squads.',
+    photoUrl: '',
   },
   experience: [
     {
@@ -160,4 +169,5 @@ export const SAMPLE_RESUME: ResumeData = {
       year: '2024',
     },
   ],
+  interests: ['Sketching', 'Learning New Things', 'Open Source'],
 };

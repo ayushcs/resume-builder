@@ -1,4 +1,4 @@
-export type TemplateId = 'classic' | 'modern' | 'minimal' | 'tech';
+export type TemplateId = 'classic' | 'modern' | 'minimal' | 'tech' | 'executive';
 
 export type PaperSize = 'a4' | 'letter';
 
@@ -14,6 +14,7 @@ export interface PersonalInfo {
   linkedin: string;
   github: string;
   summary: string;
+  photoUrl: string;
 }
 
 export interface ExperienceItem {
@@ -65,6 +66,7 @@ export interface ResumeData {
   projects: ProjectItem[];
   skills: SkillGroup[];
   certifications: CertificationItem[];
+  interests: string[];
 }
 
 export interface ResumeSettings {
