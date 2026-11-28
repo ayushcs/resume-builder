@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -10,7 +10,7 @@ import {
   Trash2,
   User,
   Wrench,
-} from 'lucide-react';
+} from "lucide-react";
 import type {
   CertificationItem,
   EducationItem,
@@ -19,7 +19,7 @@ import type {
   ProjectItem,
   ResumeData,
   SkillGroup,
-} from '../types/resume';
+} from "../types/resume";
 
 interface EditorPanelProps {
   data: ResumeData;
@@ -27,20 +27,20 @@ interface EditorPanelProps {
 }
 
 type SectionTab =
-  | 'personal'
-  | 'experience'
-  | 'education'
-  | 'projects'
-  | 'skills'
-  | 'certifications';
+  | "personal"
+  | "experience"
+  | "education"
+  | "projects"
+  | "skills"
+  | "certifications";
 
 const TABS: Array<{ id: SectionTab; label: string; icon: React.ReactNode }> = [
-  { id: 'personal', label: 'Personal', icon: <User size={15} /> },
-  { id: 'experience', label: 'Experience', icon: <Briefcase size={15} /> },
-  { id: 'education', label: 'Education', icon: <GraduationCap size={15} /> },
-  { id: 'projects', label: 'Projects', icon: <FolderGit2 size={15} /> },
-  { id: 'skills', label: 'Skills', icon: <Wrench size={15} /> },
-  { id: 'certifications', label: 'Certs', icon: <Award size={15} /> },
+  { id: "personal", label: "Personal", icon: <User size={15} /> },
+  { id: "experience", label: "Experience", icon: <Briefcase size={15} /> },
+  { id: "education", label: "Education", icon: <GraduationCap size={15} /> },
+  { id: "projects", label: "Projects", icon: <FolderGit2 size={15} /> },
+  { id: "skills", label: "Skills", icon: <Wrench size={15} /> },
+  { id: "certifications", label: "Certs", icon: <Award size={15} /> },
 ];
 
 function uid(prefix: string): string {
@@ -56,11 +56,11 @@ function moveItem<T>(list: T[], index: number, direction: -1 | 1): T[] {
 }
 
 export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
-  const [activeTab, setActiveTab] = useState<SectionTab>('personal');
+  const [activeTab, setActiveTab] = useState<SectionTab>("personal");
 
   const updatePersonal = <K extends keyof PersonalInfo>(
     key: K,
-    value: PersonalInfo[K]
+    value: PersonalInfo[K],
   ) => {
     onChange({
       ...data,
@@ -68,68 +68,68 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
     });
   };
 
-  const updateList = <K extends Exclude<keyof ResumeData, 'personal'>>(
+  const updateList = <K extends Exclude<keyof ResumeData, "personal">>(
     key: K,
-    nextList: ResumeData[K]
+    nextList: ResumeData[K],
   ) => {
     onChange({ ...data, [key]: nextList });
   };
 
   const addExperience = () => {
     const next: ExperienceItem = {
-      id: uid('exp'),
-      role: '',
-      company: '',
-      location: '',
-      startDate: '',
-      endDate: '',
+      id: uid("exp"),
+      role: "",
+      company: "",
+      location: "",
+      startDate: "",
+      endDate: "",
       current: false,
-      highlights: [''],
+      highlights: [""],
     };
-    updateList('experience', [next, ...data.experience]);
+    updateList("experience", [next, ...data.experience]);
   };
 
   const addEducation = () => {
     const next: EducationItem = {
-      id: uid('edu'),
-      degree: '',
-      institution: '',
-      location: '',
-      startDate: '',
-      endDate: '',
-      details: '',
+      id: uid("edu"),
+      degree: "",
+      institution: "",
+      location: "",
+      startDate: "",
+      endDate: "",
+      details: "",
     };
-    updateList('education', [next, ...data.education]);
+    updateList("education", [next, ...data.education]);
   };
 
   const addProject = () => {
     const next: ProjectItem = {
-      id: uid('proj'),
-      name: '',
-      link: '',
-      techStack: '',
-      description: '',
+      id: uid("proj"),
+      name: "",
+      link: "",
+      techStack: "",
+      description: "",
     };
-    updateList('projects', [next, ...data.projects]);
+    updateList("projects", [next, ...data.projects]);
   };
 
   const addSkillGroup = () => {
     const next: SkillGroup = {
-      id: uid('skill'),
-      category: '',
+      id: uid("skill"),
+      category: "",
       items: [],
     };
-    updateList('skills', [...data.skills, next]);
+    updateList("skills", [...data.skills, next]);
   };
 
   const addCertification = () => {
     const next: CertificationItem = {
-      id: uid('cert'),
-      name: '',
-      issuer: '',
-      year: '',
+      id: uid("cert"),
+      name: "",
+      issuer: "",
+      year: "",
     };
-    updateList('certifications', [...data.certifications, next]);
+    updateList("certifications", [...data.certifications, next]);
   };
 
   return (
@@ -139,7 +139,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
           <button
             key={tab.id}
             type="button"
-            className={`editor-tab ${activeTab === tab.id ? 'active' : ''}`}
+            className={`editor-tab ${activeTab === tab.id ? "active" : ""}`}
             onClick={() => setActiveTab(tab.id)}
           >
             {tab.icon}
@@ -149,16 +149,16 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
       </nav>
 
       <div className="editor-body">
-        {activeTab === 'personal' && (
+        {activeTab === "personal" && (
           <div className="form-grid">
             <div className="field">
               <label htmlFor="fullName">Full Name</label>
               <input
                 id="fullName"
                 type="text"
-                placeholder="e.g. Aarav Mehta"
+                placeholder="e.g. Ayush Srivastava"
                 value={data.personal.fullName}
-                onChange={(e) => updatePersonal('fullName', e.target.value)}
+                onChange={(e) => updatePersonal("fullName", e.target.value)}
               />
             </div>
 
@@ -169,7 +169,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                 type="text"
                 placeholder="e.g. Senior Full-Stack Engineer"
                 value={data.personal.jobTitle}
-                onChange={(e) => updatePersonal('jobTitle', e.target.value)}
+                onChange={(e) => updatePersonal("jobTitle", e.target.value)}
               />
             </div>
 
@@ -181,7 +181,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                   type="email"
                   placeholder="you@example.com"
                   value={data.personal.email}
-                  onChange={(e) => updatePersonal('email', e.target.value)}
+                  onChange={(e) => updatePersonal("email", e.target.value)}
                 />
               </div>
               <div className="field">
@@ -191,7 +191,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                   type="text"
                   placeholder="+91 98765 43210"
                   value={data.personal.phone}
-                  onChange={(e) => updatePersonal('phone', e.target.value)}
+                  onChange={(e) => updatePersonal("phone", e.target.value)}
                 />
               </div>
             </div>
@@ -204,7 +204,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                   type="text"
                   placeholder="City, Country"
                   value={data.personal.location}
-                  onChange={(e) => updatePersonal('location', e.target.value)}
+                  onChange={(e) => updatePersonal("location", e.target.value)}
                 />
               </div>
               <div className="field">
@@ -214,7 +214,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                   type="text"
                   placeholder="yourportfolio.dev"
                   value={data.personal.website}
-                  onChange={(e) => updatePersonal('website', e.target.value)}
+                  onChange={(e) => updatePersonal("website", e.target.value)}
                 />
               </div>
             </div>
@@ -227,7 +227,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                   type="text"
                   placeholder="linkedin.com/in/username"
                   value={data.personal.linkedin}
-                  onChange={(e) => updatePersonal('linkedin', e.target.value)}
+                  onChange={(e) => updatePersonal("linkedin", e.target.value)}
                 />
               </div>
               <div className="field">
@@ -237,7 +237,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                   type="text"
                   placeholder="github.com/username"
                   value={data.personal.github}
-                  onChange={(e) => updatePersonal('github', e.target.value)}
+                  onChange={(e) => updatePersonal("github", e.target.value)}
                 />
               </div>
             </div>
@@ -249,7 +249,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                 rows={4}
                 placeholder="Briefly describe your experience, strengths, and focus areas..."
                 value={data.personal.summary}
-                onChange={(e) => updatePersonal('summary', e.target.value)}
+                onChange={(e) => updatePersonal("summary", e.target.value)}
               />
             </div>
 
@@ -257,7 +257,14 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
               <label htmlFor="photoUpload">
                 Profile Photo (optional — used in Executive Photo template)
               </label>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  flexWrap: "wrap",
+                }}
+              >
                 <input
                   id="photoUpload"
                   type="file"
@@ -268,19 +275,19 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                     if (!file) return;
                     const reader = new FileReader();
                     reader.onload = () => {
-                      if (typeof reader.result === 'string') {
-                        updatePersonal('photoUrl', reader.result);
+                      if (typeof reader.result === "string") {
+                        updatePersonal("photoUrl", reader.result);
                       }
                     };
                     reader.readAsDataURL(file);
-                    e.target.value = '';
+                    e.target.value = "";
                   }}
                 />
                 {data.personal.photoUrl && (
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
-                    onClick={() => updatePersonal('photoUrl', '')}
+                    onClick={() => updatePersonal("photoUrl", "")}
                   >
                     Remove Photo
                   </button>
@@ -290,18 +297,23 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
           </div>
         )}
 
-        {activeTab === 'experience' && (
+        {activeTab === "experience" && (
           <div className="section-editor">
             <div className="section-editor-bar">
               <span>{data.experience.length} role(s)</span>
-              <button type="button" className="btn btn-primary btn-sm" onClick={addExperience}>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={addExperience}
+              >
                 <Plus size={14} /> Add Experience
               </button>
             </div>
 
             {data.experience.length === 0 && (
               <p className="empty-hint">
-                No work experience added yet. Click <strong>Add Experience</strong> above.
+                No work experience added yet. Click{" "}
+                <strong>Add Experience</strong> above.
               </p>
             )}
 
@@ -316,7 +328,10 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       title="Move up"
                       disabled={index === 0}
                       onClick={() =>
-                        updateList('experience', moveItem(data.experience, index, -1))
+                        updateList(
+                          "experience",
+                          moveItem(data.experience, index, -1),
+                        )
                       }
                     >
                       <ArrowUp size={14} />
@@ -327,7 +342,10 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       title="Move down"
                       disabled={index === data.experience.length - 1}
                       onClick={() =>
-                        updateList('experience', moveItem(data.experience, index, 1))
+                        updateList(
+                          "experience",
+                          moveItem(data.experience, index, 1),
+                        )
                       }
                     >
                       <ArrowDown size={14} />
@@ -338,8 +356,8 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       title="Remove"
                       onClick={() =>
                         updateList(
-                          'experience',
-                          data.experience.filter((item) => item.id !== exp.id)
+                          "experience",
+                          data.experience.filter((item) => item.id !== exp.id),
                         )
                       }
                     >
@@ -359,7 +377,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.experience];
                           next[index] = { ...exp, role: e.target.value };
-                          updateList('experience', next);
+                          updateList("experience", next);
                         }}
                       />
                     </div>
@@ -372,7 +390,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.experience];
                           next[index] = { ...exp, company: e.target.value };
-                          updateList('experience', next);
+                          updateList("experience", next);
                         }}
                       />
                     </div>
@@ -388,7 +406,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.experience];
                           next[index] = { ...exp, location: e.target.value };
-                          updateList('experience', next);
+                          updateList("experience", next);
                         }}
                       />
                     </div>
@@ -401,7 +419,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.experience];
                           next[index] = { ...exp, startDate: e.target.value };
-                          updateList('experience', next);
+                          updateList("experience", next);
                         }}
                       />
                     </div>
@@ -409,13 +427,13 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       <label>End Date</label>
                       <input
                         type="text"
-                        placeholder={exp.current ? 'Present' : 'Dec 2024'}
+                        placeholder={exp.current ? "Present" : "Dec 2024"}
                         disabled={exp.current}
-                        value={exp.current ? '' : exp.endDate}
+                        value={exp.current ? "" : exp.endDate}
                         onChange={(e) => {
                           const next = [...data.experience];
                           next[index] = { ...exp, endDate: e.target.value };
-                          updateList('experience', next);
+                          updateList("experience", next);
                         }}
                       />
                     </div>
@@ -428,7 +446,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       onChange={(e) => {
                         const next = [...data.experience];
                         next[index] = { ...exp, current: e.target.checked };
-                        updateList('experience', next);
+                        updateList("experience", next);
                       }}
                     />
                     <span>I currently work here</span>
@@ -439,14 +457,14 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                     <textarea
                       rows={4}
                       placeholder="Built feature X reducing latency by 30%..."
-                      value={exp.highlights.join('\n')}
+                      value={exp.highlights.join("\n")}
                       onChange={(e) => {
                         const next = [...data.experience];
                         next[index] = {
                           ...exp,
-                          highlights: e.target.value.split('\n'),
+                          highlights: e.target.value.split("\n"),
                         };
-                        updateList('experience', next);
+                        updateList("experience", next);
                       }}
                     />
                   </div>
@@ -456,18 +474,23 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
           </div>
         )}
 
-        {activeTab === 'education' && (
+        {activeTab === "education" && (
           <div className="section-editor">
             <div className="section-editor-bar">
               <span>{data.education.length} entry(s)</span>
-              <button type="button" className="btn btn-primary btn-sm" onClick={addEducation}>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={addEducation}
+              >
                 <Plus size={14} /> Add Education
               </button>
             </div>
 
             {data.education.length === 0 && (
               <p className="empty-hint">
-                No education added yet. Click <strong>Add Education</strong> above.
+                No education added yet. Click <strong>Add Education</strong>{" "}
+                above.
               </p>
             )}
 
@@ -481,7 +504,10 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       className="icon-btn"
                       disabled={index === 0}
                       onClick={() =>
-                        updateList('education', moveItem(data.education, index, -1))
+                        updateList(
+                          "education",
+                          moveItem(data.education, index, -1),
+                        )
                       }
                     >
                       <ArrowUp size={14} />
@@ -491,7 +517,10 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       className="icon-btn"
                       disabled={index === data.education.length - 1}
                       onClick={() =>
-                        updateList('education', moveItem(data.education, index, 1))
+                        updateList(
+                          "education",
+                          moveItem(data.education, index, 1),
+                        )
                       }
                     >
                       <ArrowDown size={14} />
@@ -501,8 +530,8 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       className="icon-btn danger"
                       onClick={() =>
                         updateList(
-                          'education',
-                          data.education.filter((item) => item.id !== edu.id)
+                          "education",
+                          data.education.filter((item) => item.id !== edu.id),
                         )
                       }
                     >
@@ -521,7 +550,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       onChange={(e) => {
                         const next = [...data.education];
                         next[index] = { ...edu, degree: e.target.value };
-                        updateList('education', next);
+                        updateList("education", next);
                       }}
                     />
                   </div>
@@ -535,7 +564,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.education];
                           next[index] = { ...edu, institution: e.target.value };
-                          updateList('education', next);
+                          updateList("education", next);
                         }}
                       />
                     </div>
@@ -548,7 +577,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.education];
                           next[index] = { ...edu, location: e.target.value };
-                          updateList('education', next);
+                          updateList("education", next);
                         }}
                       />
                     </div>
@@ -563,7 +592,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.education];
                           next[index] = { ...edu, startDate: e.target.value };
-                          updateList('education', next);
+                          updateList("education", next);
                         }}
                       />
                     </div>
@@ -576,7 +605,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.education];
                           next[index] = { ...edu, endDate: e.target.value };
-                          updateList('education', next);
+                          updateList("education", next);
                         }}
                       />
                     </div>
@@ -590,7 +619,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       onChange={(e) => {
                         const next = [...data.education];
                         next[index] = { ...edu, details: e.target.value };
-                        updateList('education', next);
+                        updateList("education", next);
                       }}
                     />
                   </div>
@@ -600,11 +629,15 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
           </div>
         )}
 
-        {activeTab === 'projects' && (
+        {activeTab === "projects" && (
           <div className="section-editor">
             <div className="section-editor-bar">
               <span>{data.projects.length} project(s)</span>
-              <button type="button" className="btn btn-primary btn-sm" onClick={addProject}>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={addProject}
+              >
                 <Plus size={14} /> Add Project
               </button>
             </div>
@@ -625,7 +658,10 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       className="icon-btn"
                       disabled={index === 0}
                       onClick={() =>
-                        updateList('projects', moveItem(data.projects, index, -1))
+                        updateList(
+                          "projects",
+                          moveItem(data.projects, index, -1),
+                        )
                       }
                     >
                       <ArrowUp size={14} />
@@ -635,7 +671,10 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       className="icon-btn"
                       disabled={index === data.projects.length - 1}
                       onClick={() =>
-                        updateList('projects', moveItem(data.projects, index, 1))
+                        updateList(
+                          "projects",
+                          moveItem(data.projects, index, 1),
+                        )
                       }
                     >
                       <ArrowDown size={14} />
@@ -645,8 +684,8 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       className="icon-btn danger"
                       onClick={() =>
                         updateList(
-                          'projects',
-                          data.projects.filter((item) => item.id !== proj.id)
+                          "projects",
+                          data.projects.filter((item) => item.id !== proj.id),
                         )
                       }
                     >
@@ -666,7 +705,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.projects];
                           next[index] = { ...proj, name: e.target.value };
-                          updateList('projects', next);
+                          updateList("projects", next);
                         }}
                       />
                     </div>
@@ -679,7 +718,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.projects];
                           next[index] = { ...proj, link: e.target.value };
-                          updateList('projects', next);
+                          updateList("projects", next);
                         }}
                       />
                     </div>
@@ -693,7 +732,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       onChange={(e) => {
                         const next = [...data.projects];
                         next[index] = { ...proj, techStack: e.target.value };
-                        updateList('projects', next);
+                        updateList("projects", next);
                       }}
                     />
                   </div>
@@ -706,7 +745,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       onChange={(e) => {
                         const next = [...data.projects];
                         next[index] = { ...proj, description: e.target.value };
-                        updateList('projects', next);
+                        updateList("projects", next);
                       }}
                     />
                   </div>
@@ -716,32 +755,39 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
           </div>
         )}
 
-        {activeTab === 'skills' && (
+        {activeTab === "skills" && (
           <div className="section-editor">
             <div className="section-editor-bar">
               <span>{data.skills.length} skill group(s)</span>
-              <button type="button" className="btn btn-primary btn-sm" onClick={addSkillGroup}>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={addSkillGroup}
+              >
                 <Plus size={14} /> Add Skill Group
               </button>
             </div>
 
             {data.skills.length === 0 && (
               <p className="empty-hint">
-                No skill groups added yet. Click <strong>Add Skill Group</strong> above.
+                No skill groups added yet. Click{" "}
+                <strong>Add Skill Group</strong> above.
               </p>
             )}
 
             {data.skills.map((group, index) => (
               <div key={group.id} className="item-card">
                 <div className="item-card-header">
-                  <strong>{group.category || `Skill Group #${index + 1}`}</strong>
+                  <strong>
+                    {group.category || `Skill Group #${index + 1}`}
+                  </strong>
                   <button
                     type="button"
                     className="icon-btn danger"
                     onClick={() =>
                       updateList(
-                        'skills',
-                        data.skills.filter((item) => item.id !== group.id)
+                        "skills",
+                        data.skills.filter((item) => item.id !== group.id),
                       )
                     }
                   >
@@ -759,7 +805,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       onChange={(e) => {
                         const next = [...data.skills];
                         next[index] = { ...group, category: e.target.value };
-                        updateList('skills', next);
+                        updateList("skills", next);
                       }}
                     />
                   </div>
@@ -768,17 +814,17 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                     <input
                       type="text"
                       placeholder="TypeScript, React, Node.js, PostgreSQL"
-                      value={group.items.join(', ')}
+                      value={group.items.join(", ")}
                       onChange={(e) => {
                         const next = [...data.skills];
                         next[index] = {
                           ...group,
                           items: e.target.value
-                            .split(',')
+                            .split(",")
                             .map((s) => s.trim())
                             .filter(Boolean),
                         };
-                        updateList('skills', next);
+                        updateList("skills", next);
                       }}
                     />
                   </div>
@@ -788,7 +834,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
           </div>
         )}
 
-        {activeTab === 'certifications' && (
+        {activeTab === "certifications" && (
           <div className="section-editor">
             <div className="section-editor-bar">
               <span>{data.certifications.length} item(s)</span>
@@ -816,8 +862,10 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                     className="icon-btn danger"
                     onClick={() =>
                       updateList(
-                        'certifications',
-                        data.certifications.filter((item) => item.id !== cert.id)
+                        "certifications",
+                        data.certifications.filter(
+                          (item) => item.id !== cert.id,
+                        ),
                       )
                     }
                   >
@@ -835,7 +883,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                       onChange={(e) => {
                         const next = [...data.certifications];
                         next[index] = { ...cert, name: e.target.value };
-                        updateList('certifications', next);
+                        updateList("certifications", next);
                       }}
                     />
                   </div>
@@ -849,7 +897,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.certifications];
                           next[index] = { ...cert, issuer: e.target.value };
-                          updateList('certifications', next);
+                          updateList("certifications", next);
                         }}
                       />
                     </div>
@@ -862,7 +910,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                         onChange={(e) => {
                           const next = [...data.certifications];
                           next[index] = { ...cert, year: e.target.value };
-                          updateList('certifications', next);
+                          updateList("certifications", next);
                         }}
                       />
                     </div>
@@ -881,14 +929,14 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ data, onChange }) => {
                     id="interestsInput"
                     type="text"
                     placeholder="Sketching, Learning New Things, Open Source"
-                    value={data.interests.join(', ')}
+                    value={data.interests.join(", ")}
                     onChange={(e) =>
                       updateList(
-                        'interests',
+                        "interests",
                         e.target.value
-                          .split(',')
+                          .split(",")
                           .map((s) => s.trim())
-                          .filter(Boolean)
+                          .filter(Boolean),
                       )
                     }
                   />
