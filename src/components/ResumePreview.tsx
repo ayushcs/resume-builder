@@ -637,6 +637,7 @@ export const ResumePreview: React.FC<ResumePreviewProps> = ({
     );
   }
 
+  // Shared single-column layout for 'classic' and 'tech'
   return (
     <div ref={previewRef} className={sheetClasses} style={sheetStyle}>
       <header className="single-header">
